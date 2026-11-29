@@ -7,6 +7,7 @@ This file gives the Founder Skills in `.claude/skills/` the business context for
 > **Accuracy rules:**
 > - Treat only the **Confirmed** sections as facts.
 > - Never present **Planned**, **Assumption** or **Missing** items as facts in any output.
+> - **Nothing in the product architecture is confirmed as implemented.** Describe it as planned (for example "HealthPoint.lk is being designed to…"), never as available today, until the founder verifies it.
 > - Do not invent features, pricing, revenue, customers, traction, competitor names, market statistics, certifications or compliance claims.
 > - Fields marked `[TO CONFIRM]` need the founder's input. Ask; do not guess.
 
@@ -21,7 +22,7 @@ This file gives the Founder Skills in `.claude/skills/` the business context for
 - **Main objective**: Become a recognized healthcare website and digital solutions platform in Sri Lanka
 
 ### Product concept
-HealthPoint.lk lets clinics, doctors and other healthcare businesses create professional websites from **four predefined healthcare website templates**.
+HealthPoint.lk lets clinics, doctors and other healthcare businesses create professional websites from **four predefined healthcare website templates**. It is planned as a **multi-tenant platform** (see Section 2 for the planned architecture).
 
 **Standard website structure:**
 1. Homepage
@@ -29,11 +30,13 @@ HealthPoint.lk lets clinics, doctors and other healthcare businesses create prof
 3. Services
 4. Our Doctors
 5. Book an Appointment
+6. Contact
 
-**Adaptive content:** The website adapts its sections and layouts to the information each provider supplies. For example:
-- A doctor running an individual clinic may have only one doctor profile.
-- A medical centre may have several doctors.
+**Adaptive content:** The website adapts its sections and layouts to the information each provider supplies. Providers are not forced to show identical sections. For example:
+- An individual doctor gets a single-doctor presentation, with no doctor listing.
+- A clinic or medical centre with several doctors gets a doctor listing.
 - A clinic may offer several medical services.
+- A hospital can present departments, facilities and multiple doctors (where the platform supports it).
 
 ### Target customers (private healthcare providers in Sri Lanka come first)
 - Private medical clinics
@@ -41,7 +44,7 @@ HealthPoint.lk lets clinics, doctors and other healthcare businesses create prof
 - Medical centres
 - Specialist practices
 - Dental clinics
-- Other healthcare providers
+- Other healthcare providers (including hospitals, as the Premium Hospital template direction shows)
 
 ### Value proposition
 HealthPoint.lk makes professional healthcare websites easier, more accessible and more affordable to create, through specialized templates designed for healthcare providers.
@@ -60,17 +63,77 @@ Healthcare providers want a professional online presence without having to hire 
 
 ---
 
-## 2. Planned / Unconfirmed Features
+## 2. Planned Product Architecture (designed, NOT confirmed as implemented)
+
+Everything in this section is the **planned design** from product planning discussions. Build status is `[TO CONFIRM]`.
+
+### Multi-tenant platform
+- Multiple healthcare providers run independently on one central platform.
+- Each provider gets its **own branded website**, potentially on a subdomain under `healthpoint.lk`.
+- Example subdomain structure (illustrations only, **not live websites**):
+  - `greenclinic.healthpoint.lk`
+  - `drname.healthpoint.lk`
+  - `dentalcare.healthpoint.lk`
+
+### Four website template directions
+1. **Modern Clinic**
+2. **Premium Hospital**
+3. **Minimal Professional**
+4. **Hero Split Premium Clinic**
+
+- The templates must have **genuinely different layouts and structures**, not one design in different colours.
+- They should support healthcare businesses of different sizes and types.
+- Which template best fits which provider type: [TO CONFIRM]
+
+### Planned website creation workflow
+1. Enter healthcare business information.
+2. Select one of the four templates.
+3. Customize branding, images and content.
+4. Preview and publish the website.
+
+### Planned Super Admin Dashboard (HealthPoint.lk team)
+- Manage healthcare providers
+- Manage websites
+- Manage templates
+- Manage subscriptions and packages
+- Manage platform settings
+- Monitor platform activity
+
+### Planned Healthcare Provider Dashboard
+- Manage website content
+- Manage doctors
+- Manage services
+- Manage appointments
+- Manage images and media
+- Manage branding and settings
+
+### Product requirements (planned)
+- Multi-tenant architecture
+- Independent provider websites
+- Responsive desktop and mobile designs
+- Four genuinely different templates
+- Dynamic website sections
+- Scalable architecture
+- Centralized platform administration
+
+---
+
+## 3. Unconfirmed Features and Implementation Details
 
 These are **not** existing features. Do not market them unless the founder confirms them.
 
 | Item | Status |
 |------|--------|
-| Build status of the 4 templates and the adaptive website builder (live, in development, prototype) | [TO CONFIRM] |
-| How "Book an Appointment" works (real-time booking system, request form, phone/WhatsApp link) | [TO CONFIRM] |
-| Hosting, domain and email included for providers | [TO CONFIRM] |
+| Build status of the platform, templates, dashboards and workflow (live, in development, prototype, design only) | [TO CONFIRM] |
+| How "Book an Appointment" works: real-time booking, request form, phone/WhatsApp link, or something else. **Do not assume real-time.** | [TO CONFIRM] |
+| Appointment notifications (SMS, email, WhatsApp) to provider and/or patient | [TO CONFIRM] |
+| Custom domains (for example `greenclinic.lk`) in addition to `healthpoint.lk` subdomains | [TO CONFIRM] |
+| Hosting provider and data hosting location | [TO CONFIRM] |
+| Payment gateway (for subscriptions and/or appointment payments) | [TO CONFIRM] |
+| Business email included for providers | [TO CONFIRM] |
 | Multilingual websites (Sinhala / Tamil / English) as a product feature | [TO CONFIRM] |
-| Self-serve setup vs. done-for-you setup by HealthPoint.lk | [TO CONFIRM] |
+| Self-serve setup only, or done-for-you setup offered as well | [TO CONFIRM] (the planned workflow suggests self-serve) |
+| SEO features (Google Maps / Google Business Profile, meta tags) | [TO CONFIRM] |
 | Electronic medical records (EMR) | Not assumed; needs separate confirmation |
 | Billing | Not assumed; needs separate confirmation |
 | Pharmacy management | Not assumed; needs separate confirmation |
@@ -79,7 +142,7 @@ These are **not** existing features. Do not market them unless the founder confi
 
 ---
 
-## 3. Assumptions Requiring Validation
+## 4. Assumptions Requiring Validation
 
 These are working hypotheses for planning only. Validate them before using them in customer-facing claims.
 
@@ -88,11 +151,12 @@ These are working hypotheses for planning only. Validate them before using them 
 - Online appointment booking is a feature providers value.
 - Individual doctors and small clinics will be the most price-sensitive segments.
 - Sinhala and Tamil content will improve reach and conversion compared with English only.
+- Providers will accept a `healthpoint.lk` subdomain rather than insisting on their own domain.
 - Pain points beyond "online presence without hiring developers" are **unresearched**.
 
 ---
 
-## 4. Missing Information
+## 5. Missing Information
 
 ### Business stage and performance
 - **Launch stage**: [TO CONFIRM]
@@ -104,6 +168,7 @@ These are working hypotheses for planning only. Validate them before using them 
 - **Pricing model**: [TO CONFIRM]
 - **Subscription packages / price points**: [TO CONFIRM]
 - **Setup fees, free trial, annual discounts**: [TO CONFIRM]
+- **Whether templates or features differ by package**: [TO CONFIRM]
 
 ### Goals and metrics
 - **Short-term (3-6 months) targets**: [TO CONFIRM]
@@ -127,7 +192,7 @@ These are working hypotheses for planning only. Validate them before using them 
 - **Brand assets (logo, colours, tagline)**: [TO CONFIRM]
 
 ### Company details
-- **Official website URL**: [TO CONFIRM]
+- **Official website URL / status of `healthpoint.lk` domain**: [TO CONFIRM]
 - **Legal entity / registration**: [TO CONFIRM]
 - **Team size**: [TO CONFIRM]
 - **Funding stage**: [TO CONFIRM]
@@ -136,7 +201,7 @@ These are working hypotheses for planning only. Validate them before using them 
 
 ---
 
-## 5. Claude's Roles in This Project
+## 6. Claude's Roles in This Project
 
 - SaaS Growth Strategist
 - Healthcare Technology Marketing Director
@@ -144,7 +209,7 @@ These are working hypotheses for planning only. Validate them before using them 
 - Product Marketing Manager
 - Competitor Research Analyst
 
-## 6. Queued Work (not started; needs founder go-ahead)
+## 7. Queued Work (not started; needs founder go-ahead)
 
 1. **Competitor research**: Sri Lankan healthcare website development and healthcare SaaS market, split into direct competitors, alternative solutions and traditional website developers. Use only verifiable sources. No invented names or statistics.
 2. **B2B acquisition strategy options**: For Sri Lankan private healthcare providers. Do not assume an existing sales team or channels.
